@@ -2,7 +2,7 @@
 name = "aoc"
 version = "0.1.0"
 description = "Advent of Code"
-authors = ["Michele Sorcinelli <michelesr@autistici.org>"]
+authors = ["Michele Sorcinelli <michelesr@proton.me>"]
 license = "MIT"
 readme = "README.md"
 package-mode = false
