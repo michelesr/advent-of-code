@@ -1,36 +1,34 @@
-import re
-from collections import deque
+from itertools import combinations
 from os import getenv
 
 with open(getenv("AOC_INPUT", "example_input.txt"), "r") as f:
     codes = [line.strip() for line in f]
 
+def matches(a: str, b: str) -> bool:
+    a = a[:len(b)]
+    for x, y in zip(a, b):
+        if x == '?' or y == '?':
+            continue
+        if x != y:
+            return False
+    return True
+
+def scan(code: str, window_length: int) -> bool:
+    chunks = [code[i: i + window_length] for i in range(0, len(code), window_length)]
+    for a, b in combinations(chunks, 2):
+        if not matches(a, b):
+            return False
+    return True
+
 def run(codes):
     res = 0
     for code in codes:
-        print(code)
-        if code[0] == '?':
-            queue = deque([color for color in 'roygbv'])
-        else:
-            queue = deque([code[0]])
-        expr = re.compile(code.replace('?', '.'))
-        while queue:
-            text = queue.popleft()
-            l = len(text)
-            candidate = ''.join(text)
-            candidate *= len(code) // len(candidate)
-            remainder = len(code) % len(candidate)
-            if remainder > 0:
-                candidate += candidate[0:remainder]
-            if re.match(expr, candidate):
-                res += l
+        min_length = max(1, len(set(code.replace('?', ''))))
+        for i in range(min_length, len(code) + 1):
+            if scan(code, i):
+                res += i
                 break
-            next = code[len(text)]
-            if next == '?':
-                for color in 'roygbv':
-                    queue.append(text + color)
-            else:
-                queue.append(text + next)
     return res
 
 print(run(codes))
+print(run([''.join(codes)]))
