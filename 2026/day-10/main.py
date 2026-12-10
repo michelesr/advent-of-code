@@ -129,7 +129,7 @@ def count_robot_bcast_instructions(grid: Grid, starts: list[Point]) -> int:
                 return ns
 
             # if we reached the next_state in the best (minimum) number of steps
-            if ns < best_steps.get(next_state, 10**24):
+            if next_state not in best_steps or ns < best_steps[next_state]:
                 best_steps[next_state] = ns
                 heapq.heappush(pq, (ns + max_dist, ns, next_state))
 
