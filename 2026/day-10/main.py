@@ -1,3 +1,4 @@
+from collections import deque
 from math import prod
 from os import getenv
 
@@ -25,10 +26,10 @@ def find_robots(grid: Grid) -> list[Point]:
     return robots
 
 def count_robot_instructions(grid: Grid, start: Point) -> int:
-    stack = [(start, 0)]
+    queue = deque([(start, 0)])
     visited = set()
-    while stack:
-        current, steps = stack.pop()
+    while queue:
+        current, steps = queue.popleft()
         if current in visited:
             continue
         visited.add(current)
@@ -38,7 +39,7 @@ def count_robot_instructions(grid: Grid, start: Point) -> int:
         for di, dj in DIRECTIONS:
             ni, nj = i + di, j + dj
             if is_in_grid(grid, ni, nj) and grid[ni][nj] != '#':
-                stack.append(((ni, nj), steps + 1))
+                queue.append(((ni, nj), steps + 1))
     return 0
 
 grids : list[Grid] = []
